@@ -1,0 +1,1104 @@
+{
+  "roles": [
+    "top",
+    "jungle",
+    "mid",
+    "adc",
+    "support",
+    "flex"
+  ],
+  "champions": [
+    {
+      "name": "Aatrox",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 160,
+      "bans": 48
+    },
+    {
+      "name": "Ahri",
+      "role": "mid",
+      "secondary_role": null,
+      "picks": 275,
+      "bans": 94
+    },
+    {
+      "name": "Akali",
+      "role": "mid",
+      "secondary_role": "top",
+      "picks": 117,
+      "bans": 188
+    },
+    {
+      "name": "Alistar",
+      "role": "support",
+      "secondary_role": null,
+      "picks": 394,
+      "bans": 309
+    },
+    {
+      "name": "Ambessa",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 379,
+      "bans": 310
+    },
+    {
+      "name": "Amumu",
+      "role": "jungle",
+      "secondary_role": "support",
+      "picks": 5,
+      "bans": 1
+    },
+    {
+      "name": "Anivia",
+      "role": "mid",
+      "secondary_role": null,
+      "picks": 65,
+      "bans": 65
+    },
+    {
+      "name": "Annie",
+      "role": "mid",
+      "secondary_role": "support",
+      "picks": 167,
+      "bans": 162
+    },
+    {
+      "name": "Aphelios",
+      "role": "adc",
+      "secondary_role": null,
+      "picks": 68,
+      "bans": 28
+    },
+    {
+      "name": "Ashe",
+      "role": "adc",
+      "secondary_role": "support",
+      "picks": 193,
+      "bans": 164
+    },
+    {
+      "name": "Aurelion Sol",
+      "role": "mid",
+      "secondary_role": null,
+      "picks": 13,
+      "bans": 12
+    },
+    {
+      "name": "Aurora",
+      "role": "top",
+      "secondary_role": "mid",
+      "picks": 287,
+      "bans": 276
+    },
+    {
+      "name": "Azir",
+      "role": "mid",
+      "secondary_role": null,
+      "picks": 404,
+      "bans": 630
+    },
+    {
+      "name": "Bard",
+      "role": "support",
+      "secondary_role": null,
+      "picks": 207,
+      "bans": 219
+    },
+    {
+      "name": "Blitzcrank",
+      "role": "support",
+      "secondary_role": null,
+      "picks": 35,
+      "bans": 25
+    },
+    {
+      "name": "Brand",
+      "role": "support",
+      "secondary_role": "mid",
+      "picks": 9,
+      "bans": 1
+    },
+    {
+      "name": "Braum",
+      "role": "support",
+      "secondary_role": null,
+      "picks": 225,
+      "bans": 208
+    },
+    {
+      "name": "Caitlyn",
+      "role": "adc",
+      "secondary_role": null,
+      "picks": 118,
+      "bans": 120
+    },
+    {
+      "name": "Camille",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 64,
+      "bans": 40
+    },
+    {
+      "name": "Cassiopeia",
+      "role": "mid",
+      "secondary_role": null,
+      "picks": 78,
+      "bans": 132
+    },
+    {
+      "name": "Cho'Gath",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 38,
+      "bans": 11
+    },
+    {
+      "name": "Corki",
+      "role": "mid",
+      "secondary_role": "adc",
+      "picks": 414,
+      "bans": 127
+    },
+    {
+      "name": "Darius",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 1,
+      "bans": 2
+    },
+    {
+      "name": "Diana",
+      "role": "jungle",
+      "secondary_role": "mid",
+      "picks": 6,
+      "bans": 1
+    },
+    {
+      "name": "Dr. Mundo",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 50,
+      "bans": 55
+    },
+    {
+      "name": "Draven",
+      "role": "adc",
+      "secondary_role": null,
+      "picks": 18,
+      "bans": 51
+    },
+    {
+      "name": "Ekko",
+      "role": "jungle",
+      "secondary_role": "mid",
+      "picks": 2,
+      "bans": 0
+    },
+    {
+      "name": "Elise",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 54,
+      "bans": 76
+    },
+    {
+      "name": "Ezreal",
+      "role": "adc",
+      "secondary_role": null,
+      "picks": 422,
+      "bans": 274
+    },
+    {
+      "name": "Fiddlesticks",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 4,
+      "bans": 2
+    },
+    {
+      "name": "Fiora",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 6,
+      "bans": 1
+    },
+    {
+      "name": "Galio",
+      "role": "mid",
+      "secondary_role": "support",
+      "picks": 211,
+      "bans": 113
+    },
+    {
+      "name": "Gangplank",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 12,
+      "bans": 5
+    },
+    {
+      "name": "Garen",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 8,
+      "bans": 7
+    },
+    {
+      "name": "Gnar",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 210,
+      "bans": 153
+    },
+    {
+      "name": "Gragas",
+      "role": "jungle",
+      "secondary_role": "top",
+      "picks": 64,
+      "bans": 19
+    },
+    {
+      "name": "Graves",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 0,
+      "bans": 1
+    },
+    {
+      "name": "Gwen",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 231,
+      "bans": 484
+    },
+    {
+      "name": "Hecarim",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 1,
+      "bans": 0
+    },
+    {
+      "name": "Hwei",
+      "role": "mid",
+      "secondary_role": null,
+      "picks": 59,
+      "bans": 27
+    },
+    {
+      "name": "Irelia",
+      "role": "top",
+      "secondary_role": "mid",
+      "picks": 9,
+      "bans": 12
+    },
+    {
+      "name": "Ivern",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 35,
+      "bans": 59
+    },
+    {
+      "name": "Janna",
+      "role": "support",
+      "secondary_role": null,
+      "picks": 4,
+      "bans": 1
+    },
+    {
+      "name": "Jarvan IV",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 208,
+      "bans": 249
+    },
+    {
+      "name": "Jax",
+      "role": "top",
+      "secondary_role": "jungle",
+      "picks": 161,
+      "bans": 167
+    },
+    {
+      "name": "Jayce",
+      "role": "top",
+      "secondary_role": "mid",
+      "picks": 280,
+      "bans": 438
+    },
+    {
+      "name": "Jhin",
+      "role": "adc",
+      "secondary_role": null,
+      "picks": 270,
+      "bans": 104
+    },
+    {
+      "name": "Jinx",
+      "role": "adc",
+      "secondary_role": null,
+      "picks": 58,
+      "bans": 26
+    },
+    {
+      "name": "K'Sante",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 311,
+      "bans": 156
+    },
+    {
+      "name": "Kai'Sa",
+      "role": "adc",
+      "secondary_role": null,
+      "picks": 290,
+      "bans": 219
+    },
+    {
+      "name": "Kalista",
+      "role": "adc",
+      "secondary_role": null,
+      "picks": 124,
+      "bans": 577
+    },
+    {
+      "name": "Karma",
+      "role": "support",
+      "secondary_role": "mid",
+      "picks": 136,
+      "bans": 206
+    },
+    {
+      "name": "Karthus",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 2,
+      "bans": 1
+    },
+    {
+      "name": "Kassadin",
+      "role": "mid",
+      "secondary_role": null,
+      "picks": 2,
+      "bans": 0
+    },
+    {
+      "name": "Kennen",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 23,
+      "bans": 7
+    },
+    {
+      "name": "Kha'Zix",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 7,
+      "bans": 1
+    },
+    {
+      "name": "Kindred",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 6,
+      "bans": 6
+    },
+    {
+      "name": "Kled",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 15,
+      "bans": 2
+    },
+    {
+      "name": "Kog'Maw",
+      "role": "adc",
+      "secondary_role": null,
+      "picks": 6,
+      "bans": 0
+    },
+    {
+      "name": "LeBlanc",
+      "role": "mid",
+      "secondary_role": null,
+      "picks": 30,
+      "bans": 51
+    },
+    {
+      "name": "Lee Sin",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 70,
+      "bans": 70
+    },
+    {
+      "name": "Leona",
+      "role": "support",
+      "secondary_role": null,
+      "picks": 231,
+      "bans": 86
+    },
+    {
+      "name": "Lillia",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 64,
+      "bans": 54
+    },
+    {
+      "name": "Lissandra",
+      "role": "mid",
+      "secondary_role": null,
+      "picks": 8,
+      "bans": 5
+    },
+    {
+      "name": "Locke",
+      "role": "flex",
+      "secondary_role": null,
+      "picks": 7,
+      "bans": 19
+    },
+    {
+      "name": "Lucian",
+      "role": "adc",
+      "secondary_role": null,
+      "picks": 202,
+      "bans": 204
+    },
+    {
+      "name": "Lulu",
+      "role": "support",
+      "secondary_role": null,
+      "picks": 139,
+      "bans": 110
+    },
+    {
+      "name": "Lux",
+      "role": "support",
+      "secondary_role": "mid",
+      "picks": 4,
+      "bans": 3
+    },
+    {
+      "name": "Malphite",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 15,
+      "bans": 37
+    },
+    {
+      "name": "Malzahar",
+      "role": "mid",
+      "secondary_role": null,
+      "picks": 2,
+      "bans": 0
+    },
+    {
+      "name": "Maokai",
+      "role": "jungle",
+      "secondary_role": "support",
+      "picks": 162,
+      "bans": 207
+    },
+    {
+      "name": "Mel",
+      "role": "mid",
+      "secondary_role": "support",
+      "picks": 24,
+      "bans": 41
+    },
+    {
+      "name": "Milio",
+      "role": "support",
+      "secondary_role": null,
+      "picks": 56,
+      "bans": 13
+    },
+    {
+      "name": "Miss Fortune",
+      "role": "adc",
+      "secondary_role": null,
+      "picks": 202,
+      "bans": 137
+    },
+    {
+      "name": "Mordekaiser",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 3,
+      "bans": 1
+    },
+    {
+      "name": "Morgana",
+      "role": "support",
+      "secondary_role": "mid",
+      "picks": 6,
+      "bans": 4
+    },
+    {
+      "name": "Naafiri",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 155,
+      "bans": 141
+    },
+    {
+      "name": "Nami",
+      "role": "support",
+      "secondary_role": null,
+      "picks": 127,
+      "bans": 37
+    },
+    {
+      "name": "Nasus",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 3,
+      "bans": 7
+    },
+    {
+      "name": "Nautilus",
+      "role": "support",
+      "secondary_role": null,
+      "picks": 315,
+      "bans": 397
+    },
+    {
+      "name": "Neeko",
+      "role": "mid",
+      "secondary_role": "support",
+      "picks": 271,
+      "bans": 361
+    },
+    {
+      "name": "Nidalee",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 80,
+      "bans": 82
+    },
+    {
+      "name": "Nilah",
+      "role": "adc",
+      "secondary_role": null,
+      "picks": 2,
+      "bans": 1
+    },
+    {
+      "name": "Nocturne",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 150,
+      "bans": 313
+    },
+    {
+      "name": "Olaf",
+      "role": "top",
+      "secondary_role": "jungle",
+      "picks": 31,
+      "bans": 57
+    },
+    {
+      "name": "Orianna",
+      "role": "mid",
+      "secondary_role": null,
+      "picks": 253,
+      "bans": 372
+    },
+    {
+      "name": "Ornn",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 101,
+      "bans": 70
+    },
+    {
+      "name": "Pantheon",
+      "role": "jungle",
+      "secondary_role": "support",
+      "picks": 303,
+      "bans": 544
+    },
+    {
+      "name": "Poppy",
+      "role": "top",
+      "secondary_role": "jungle",
+      "picks": 222,
+      "bans": 536
+    },
+    {
+      "name": "Pyke",
+      "role": "support",
+      "secondary_role": null,
+      "picks": 19,
+      "bans": 12
+    },
+    {
+      "name": "Qiyana",
+      "role": "jungle",
+      "secondary_role": "mid",
+      "picks": 20,
+      "bans": 26
+    },
+    {
+      "name": "Quinn",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 2,
+      "bans": 0
+    },
+    {
+      "name": "Rakan",
+      "role": "support",
+      "secondary_role": null,
+      "picks": 388,
+      "bans": 277
+    },
+    {
+      "name": "Rammus",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 1,
+      "bans": 0
+    },
+    {
+      "name": "Rek'Sai",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 21,
+      "bans": 2
+    },
+    {
+      "name": "Rell",
+      "role": "support",
+      "secondary_role": null,
+      "picks": 389,
+      "bans": 113
+    },
+    {
+      "name": "Renata Glasc",
+      "role": "support",
+      "secondary_role": null,
+      "picks": 122,
+      "bans": 95
+    },
+    {
+      "name": "Renekton",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 237,
+      "bans": 193
+    },
+    {
+      "name": "Riven",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 3,
+      "bans": 1
+    },
+    {
+      "name": "Rumble",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 478,
+      "bans": 502
+    },
+    {
+      "name": "Ryze",
+      "role": "mid",
+      "secondary_role": "top",
+      "picks": 317,
+      "bans": 184
+    },
+    {
+      "name": "Sejuani",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 285,
+      "bans": 180
+    },
+    {
+      "name": "Senna",
+      "role": "adc",
+      "secondary_role": "support",
+      "picks": 93,
+      "bans": 76
+    },
+    {
+      "name": "Seraphine",
+      "role": "support",
+      "secondary_role": "mid",
+      "picks": 94,
+      "bans": 64
+    },
+    {
+      "name": "Sett",
+      "role": "top",
+      "secondary_role": "support",
+      "picks": 8,
+      "bans": 10
+    },
+    {
+      "name": "Shen",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 42,
+      "bans": 35
+    },
+    {
+      "name": "Shyvana",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 8,
+      "bans": 4
+    },
+    {
+      "name": "Singed",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 1,
+      "bans": 0
+    },
+    {
+      "name": "Sion",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 299,
+      "bans": 182
+    },
+    {
+      "name": "Sivir",
+      "role": "adc",
+      "secondary_role": null,
+      "picks": 158,
+      "bans": 126
+    },
+    {
+      "name": "Skarner",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 219,
+      "bans": 320
+    },
+    {
+      "name": "Smolder",
+      "role": "adc",
+      "secondary_role": null,
+      "picks": 46,
+      "bans": 27
+    },
+    {
+      "name": "Sona",
+      "role": "support",
+      "secondary_role": null,
+      "picks": 2,
+      "bans": 0
+    },
+    {
+      "name": "Soraka",
+      "role": "support",
+      "secondary_role": null,
+      "picks": 5,
+      "bans": 0
+    },
+    {
+      "name": "Swain",
+      "role": "mid",
+      "secondary_role": "support",
+      "picks": 10,
+      "bans": 2
+    },
+    {
+      "name": "Sylas",
+      "role": "mid",
+      "secondary_role": null,
+      "picks": 145,
+      "bans": 130
+    },
+    {
+      "name": "Syndra",
+      "role": "mid",
+      "secondary_role": null,
+      "picks": 42,
+      "bans": 30
+    },
+    {
+      "name": "Tahm Kench",
+      "role": "support",
+      "secondary_role": "top",
+      "picks": 14,
+      "bans": 8
+    },
+    {
+      "name": "Taliyah",
+      "role": "jungle",
+      "secondary_role": "mid",
+      "picks": 379,
+      "bans": 391
+    },
+    {
+      "name": "Talon",
+      "role": "mid",
+      "secondary_role": "jungle",
+      "picks": 1,
+      "bans": 0
+    },
+    {
+      "name": "Taric",
+      "role": "support",
+      "secondary_role": null,
+      "picks": 7,
+      "bans": 0
+    },
+    {
+      "name": "Thresh",
+      "role": "support",
+      "secondary_role": null,
+      "picks": 22,
+      "bans": 12
+    },
+    {
+      "name": "Tristana",
+      "role": "adc",
+      "secondary_role": null,
+      "picks": 57,
+      "bans": 31
+    },
+    {
+      "name": "Trundle",
+      "role": "jungle",
+      "secondary_role": "top",
+      "picks": 155,
+      "bans": 170
+    },
+    {
+      "name": "Tryndamere",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 3,
+      "bans": 1
+    },
+    {
+      "name": "Twisted Fate",
+      "role": "mid",
+      "secondary_role": null,
+      "picks": 40,
+      "bans": 26
+    },
+    {
+      "name": "Twitch",
+      "role": "adc",
+      "secondary_role": null,
+      "picks": 2,
+      "bans": 3
+    },
+    {
+      "name": "Udyr",
+      "role": "jungle",
+      "secondary_role": "top",
+      "picks": 3,
+      "bans": 0
+    },
+    {
+      "name": "Urgot",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 7,
+      "bans": 1
+    },
+    {
+      "name": "Varus",
+      "role": "adc",
+      "secondary_role": null,
+      "picks": 355,
+      "bans": 833
+    },
+    {
+      "name": "Vayne",
+      "role": "adc",
+      "secondary_role": "top",
+      "picks": 15,
+      "bans": 49
+    },
+    {
+      "name": "Veigar",
+      "role": "mid",
+      "secondary_role": null,
+      "picks": 3,
+      "bans": 0
+    },
+    {
+      "name": "Vex",
+      "role": "mid",
+      "secondary_role": null,
+      "picks": 5,
+      "bans": 0
+    },
+    {
+      "name": "Vi",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 354,
+      "bans": 702
+    },
+    {
+      "name": "Viego",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 57,
+      "bans": 18
+    },
+    {
+      "name": "Viktor",
+      "role": "mid",
+      "secondary_role": null,
+      "picks": 266,
+      "bans": 149
+    },
+    {
+      "name": "Vladimir",
+      "role": "mid",
+      "secondary_role": "top",
+      "picks": 9,
+      "bans": 2
+    },
+    {
+      "name": "Volibear",
+      "role": "top",
+      "secondary_role": "jungle",
+      "picks": 17,
+      "bans": 11
+    },
+    {
+      "name": "Warwick",
+      "role": "jungle",
+      "secondary_role": "top",
+      "picks": 4,
+      "bans": 14
+    },
+    {
+      "name": "Wukong",
+      "role": "jungle",
+      "secondary_role": "top",
+      "picks": 342,
+      "bans": 191
+    },
+    {
+      "name": "Xayah",
+      "role": "adc",
+      "secondary_role": null,
+      "picks": 184,
+      "bans": 155
+    },
+    {
+      "name": "Xerath",
+      "role": "mid",
+      "secondary_role": "support",
+      "picks": 7,
+      "bans": 1
+    },
+    {
+      "name": "Xin Zhao",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 499,
+      "bans": 186
+    },
+    {
+      "name": "Yasuo",
+      "role": "mid",
+      "secondary_role": "top",
+      "picks": 20,
+      "bans": 15
+    },
+    {
+      "name": "Yone",
+      "role": "mid",
+      "secondary_role": "top",
+      "picks": 219,
+      "bans": 538
+    },
+    {
+      "name": "Yorick",
+      "role": "top",
+      "secondary_role": null,
+      "picks": 100,
+      "bans": 84
+    },
+    {
+      "name": "Yunara",
+      "role": "adc",
+      "secondary_role": null,
+      "picks": 178,
+      "bans": 237
+    },
+    {
+      "name": "Yuumi",
+      "role": "support",
+      "secondary_role": null,
+      "picks": 6,
+      "bans": 0
+    },
+    {
+      "name": "Zaahen",
+      "role": "flex",
+      "secondary_role": null,
+      "picks": 34,
+      "bans": 13
+    },
+    {
+      "name": "Zac",
+      "role": "jungle",
+      "secondary_role": null,
+      "picks": 3,
+      "bans": 1
+    },
+    {
+      "name": "Zed",
+      "role": "mid",
+      "secondary_role": null,
+      "picks": 17,
+      "bans": 11
+    },
+    {
+      "name": "Zeri",
+      "role": "adc",
+      "secondary_role": null,
+      "picks": 102,
+      "bans": 29
+    },
+    {
+      "name": "Ziggs",
+      "role": "mid",
+      "secondary_role": "adc",
+      "picks": 86,
+      "bans": 115
+    },
+    {
+      "name": "Zilean",
+      "role": "support",
+      "secondary_role": "mid",
+      "picks": 3,
+      "bans": 1
+    },
+    {
+      "name": "Zoe",
+      "role": "mid",
+      "secondary_role": null,
+      "picks": 14,
+      "bans": 5
+    },
+    {
+      "name": "Zyra",
+      "role": "support",
+      "secondary_role": null,
+      "picks": 58,
+      "bans": 116
+    }
+  ]
+}

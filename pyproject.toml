@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fearless-draft-lab"
+version = "0.1.0"
+description = "Bo5 Fearless Draft simulator, pool-depth planner, and opponent tendency engine for League of Legends pro play"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Swarnnim Agnihotri" }]
+dependencies = []
+
+[project.scripts]
+fearless-draft-lab = "fearless_draft_lab.cli:main"
+fearless-draft-lab-web = "fearless_draft_lab.web:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fearless_draft_lab = ["data/*.json"]

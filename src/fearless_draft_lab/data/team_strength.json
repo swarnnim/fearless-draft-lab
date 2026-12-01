@@ -1,0 +1,254 @@
+{
+  "provenance": {
+    "source": "Derived aggregates: Elo ratings computed locally from the official GRID hackathon starter data (LoL, Jan 2025-Oct 2026). Aliases from GRID meta team IDs. Raw GRID files are proprietary, hackathon-only, and are not included in this project.",
+    "method": "Elo, start 1500, K=32, game-by-game updates in date order; final ratings use the full dataset (demo use). The backtest recomputes no-lookahead snapshots.",
+    "series": 745,
+    "through": "2026-10-12T23:00:00Z"
+  },
+  "aliases": {
+    "100 Thieves": "100 Thieves",
+    "BNK FearX": "BNK FearX",
+    "Cloud9 Kia": "Cloud9 Kia",
+    "Cupid Esports": "Cupid Esports",
+    "DN FREECS": "DN FREECS",
+    "DRX": "DRX",
+    "Dignitas": "Dignitas",
+    "Disguised": "Disguised",
+    "Dplus KIA": "Dplus KIA",
+    "FURIA": "FURIA",
+    "Fluxo": "Fluxo W7M",
+    "Fluxo W7M": "Fluxo W7M",
+    "FlyQuest": "FlyQuest",
+    "Fnatic": "Fnatic",
+    "Fuego": "Fuego",
+    "G2 Esports": "G2 Esports",
+    "GIANTX": "GIANTX",
+    "Gen.G Esports": "Gen.G Esports",
+    "HANJIN BRION": "OKSavingsBank BRION",
+    "Hanwha Life Esports": "Hanwha Life Esports",
+    "Isurus": "Isurus",
+    "Isurus Estral": "Isurus",
+    "KIWOOM DRX": "DRX",
+    "KT Rolster": "KT Rolster",
+    "Karmine Corp": "Karmine Corp",
+    "Karmine Corp Blue": "Karmine Corp Blue",
+    "LEVIAT\u00c1N": "LEVIAT\u00c1N",
+    "LOUD": "LOUD",
+    "LYON": "LYON",
+    "Leviat\u00e1n Esports": "Leviat\u00e1n Esports",
+    "Los Ratones": "Los Ratones",
+    "MAD Lions KOI": "Movistar KOI",
+    "Maryville University": "Maryville University",
+    "Movistar KOI": "Movistar KOI",
+    "NONGSHIM RED FORCE": "NONGSHIM RED FORCE",
+    "Natus Vincere": "Natus Vincere",
+    "OKSavingsBank BRION": "OKSavingsBank BRION",
+    "Pain Gaming": "Pain Gaming",
+    "RED Kalunga": "RED Kalunga",
+    "Rogue": "Rogue",
+    "SK Gaming": "SK Gaming",
+    "Sentinels": "Sentinels",
+    "Shifters": "Shifters",
+    "Shopify Rebellion": "Shopify Rebellion",
+    "T1": "T1",
+    "TBD-1": "TBD-1",
+    "Team BDS": "Shifters",
+    "Team Heretics": "Team Heretics",
+    "Team Liquid": "Team Liquid",
+    "Team Liquid Alienware": "Team Liquid Alienware",
+    "Team Liquid Honda": "Team Liquid Alienware",
+    "Team Vitality": "Team Vitality",
+    "Vivo Keyd Stars": "Vivo Keyd Stars",
+    "Zeu5 Esports": "Zeu5 Esports"
+  },
+  "ratings": {
+    "Gen.G Esports": {
+      "elo": 1796.6,
+      "games": 121
+    },
+    "G2 Esports": {
+      "elo": 1759.3,
+      "games": 131
+    },
+    "LYON": {
+      "elo": 1721.1,
+      "games": 94
+    },
+    "Hanwha Life Esports": {
+      "elo": 1710.5,
+      "games": 120
+    },
+    "Karmine Corp": {
+      "elo": 1693.0,
+      "games": 162
+    },
+    "Team Liquid Alienware": {
+      "elo": 1690.6,
+      "games": 89
+    },
+    "T1": {
+      "elo": 1652.8,
+      "games": 114
+    },
+    "Vivo Keyd Stars": {
+      "elo": 1646.6,
+      "games": 62
+    },
+    "Movistar KOI": {
+      "elo": 1627.8,
+      "games": 141
+    },
+    "100 Thieves": {
+      "elo": 1624.1,
+      "games": 69
+    },
+    "Cloud9 Kia": {
+      "elo": 1615.1,
+      "games": 142
+    },
+    "FlyQuest": {
+      "elo": 1574.5,
+      "games": 113
+    },
+    "KT Rolster": {
+      "elo": 1567.4,
+      "games": 114
+    },
+    "Disguised": {
+      "elo": 1543.9,
+      "games": 85
+    },
+    "Team Vitality": {
+      "elo": 1536.8,
+      "games": 99
+    },
+    "LOUD": {
+      "elo": 1529.5,
+      "games": 57
+    },
+    "GIANTX": {
+      "elo": 1525.6,
+      "games": 104
+    },
+    "RED Kalunga": {
+      "elo": 1525.5,
+      "games": 63
+    },
+    "Maryville University": {
+      "elo": 1524.9,
+      "games": 14
+    },
+    "Dplus KIA": {
+      "elo": 1524.4,
+      "games": 131
+    },
+    "Leviat\u00e1n Esports": {
+      "elo": 1517.3,
+      "games": 9
+    },
+    "FURIA": {
+      "elo": 1510.0,
+      "games": 54
+    },
+    "Los Ratones": {
+      "elo": 1500.1,
+      "games": 11
+    },
+    "Fnatic": {
+      "elo": 1495.9,
+      "games": 120
+    },
+    "Natus Vincere": {
+      "elo": 1494.4,
+      "games": 53
+    },
+    "TBD-1": {
+      "elo": 1485.6,
+      "games": 1
+    },
+    "Pain Gaming": {
+      "elo": 1484.2,
+      "games": 62
+    },
+    "Zeu5 Esports": {
+      "elo": 1470.7,
+      "games": 4
+    },
+    "Sentinels": {
+      "elo": 1463.1,
+      "games": 43
+    },
+    "Cupid Esports": {
+      "elo": 1447.5,
+      "games": 9
+    },
+    "BNK FearX": {
+      "elo": 1439.1,
+      "games": 105
+    },
+    "Isurus": {
+      "elo": 1429.6,
+      "games": 51
+    },
+    "Karmine Corp Blue": {
+      "elo": 1411.6,
+      "games": 11
+    },
+    "LEVIAT\u00c1N": {
+      "elo": 1406.5,
+      "games": 30
+    },
+    "Fuego": {
+      "elo": 1403.6,
+      "games": 6
+    },
+    "Team Liquid": {
+      "elo": 1403.3,
+      "games": 24
+    },
+    "Shifters": {
+      "elo": 1400.3,
+      "games": 83
+    },
+    "SK Gaming": {
+      "elo": 1377.9,
+      "games": 69
+    },
+    "Shopify Rebellion": {
+      "elo": 1375.9,
+      "games": 93
+    },
+    "Rogue": {
+      "elo": 1356.1,
+      "games": 29
+    },
+    "DRX": {
+      "elo": 1347.4,
+      "games": 97
+    },
+    "OKSavingsBank BRION": {
+      "elo": 1342.2,
+      "games": 101
+    },
+    "NONGSHIM RED FORCE": {
+      "elo": 1331.6,
+      "games": 117
+    },
+    "Team Heretics": {
+      "elo": 1321.3,
+      "games": 87
+    },
+    "Dignitas": {
+      "elo": 1312.0,
+      "games": 66
+    },
+    "Fluxo W7M": {
+      "elo": 1295.0,
+      "games": 30
+    },
+    "DN FREECS": {
+      "elo": 1288.1,
+      "games": 88
+    }
+  }
+}

@@ -1,0 +1,20 @@
+# GRID licence: raw starter data and local derived series records must
+# never be committed. Only code + derived aggregates ship.
+grid-starter/
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.duckdb
+drafts.json
+player_games.json
+hidden_files/
+
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+build/
+dist/
+# NOTE: .idea/ is intentionally NOT ignored — the hackathon requires
+# committed JetBrains evidence (.idea/.junie/.air folders).
