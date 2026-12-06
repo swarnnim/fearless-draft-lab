@@ -11,7 +11,7 @@ what the AI got wrong and how it was caught.
 | Muse (Meta AI agent) | Research, data analysis, code generation, testing, documentation — the primary build agent |
 | Riot official rulebooks (via web research) | Source of truth for Fearless rules; AI summarised, human-verifiable citations kept |
 | NotebookLM / Gemini / ChatGPT | Planned for presentation polish (deck + demo script) in the submission phase |
-| JetBrains PyCharm + AI Assistant | Planned IDE workflow for the build phase (mandatory JetBrains tool); skeleton is PyCharm-ready |
+| JetBrains PyCharm 2025.3 | IDE workflow for the build phase (mandatory JetBrains tool); S1 setup + test run done 2026-12-06 (see JetBrains sessions below) |
 
 ## Log
 
@@ -92,6 +92,30 @@ what the AI got wrong and how it was caught.
   anchors that lock in the null backtest result so it cannot silently
   drift back into the pitch.
 
+## JetBrains sessions
+
+### S1 — Project setup + test run (2026-12-06)
+
+- PyCharm 2025.3 (free tier) installed on the build VM and driven by
+  Muse (the build agent) under a virtual display; the project was
+  opened, trusted, and indexed in the IDE.
+- Project interpreter: Python 3.12 (`/usr/bin/python3`), auto-configured
+  by PyCharm and recorded in `.idea/misc.xml`; `src/` marked as the
+  Sources Root in `.idea/fearless-draft-lab.iml`.
+- Full test suite run in the IDE test runner via the saved project run
+  configuration "Python tests in tests"
+  (`.idea/runConfigurations/Python_tests_in_tests.xml`):
+  **88 tests passed, 88 total** — matches the command-line baseline
+  (`PYTHONPATH=src python3 -m unittest discover -s tests`, OK).
+- Evidence: `docs/screenshots/s1-test-run.png` (IDE window with
+  `engine.py` open and the green test panel), committed `.idea/`.
+- Note: the IDE's first launch was terminated before project files
+  flushed; the project was reopened, the run configuration saved as a
+  project file, and the IDE closed cleanly so `.idea/` persisted. The
+  screenshot is from the first launch's completed green run; the second
+  launch re-ran the suite green (88/88) before the configuration was
+  saved.
+
 ## Principles followed
 
 1. **Verify against live sources**: rules from Riot rulebooks, numbers
@@ -105,7 +129,9 @@ what the AI got wrong and how it was caught.
 ## Planned AI workflow (submission phase, Dec 2026 – Jan 2027)
 
 - PyCharm + JetBrains AI Assistant for final development and the
-  mandatory JetBrains tool evidence (documented here as it happens).
+  mandatory JetBrains tool evidence (documented here as it happens;
+  S1 done 2026-12-06, debugger/inspection/Junie/coverage sessions to
+  follow).
 - NotebookLM for the submission deck and demo-video script, with a
   strict-judge critique pass before submission.
 - Any further backtesting logged here whether or not it favours the
