@@ -98,7 +98,6 @@ def project_depth(
 
 def role_depths(
     series: SeriesState,
-    catalog: ChampionCatalog,
     team: str,
     pool: dict[str, list[str]],
     targeted_bans: int = DEFAULT_TARGETED_BANS_PER_ROLE,
@@ -137,7 +136,7 @@ def series_plan(
     }
     first_exhaustion: dict[str, tuple[int, str] | None] = {}
     for team in (series.team_a, series.team_b):
-        depths = role_depths(series, catalog, team, pools[team], targeted_bans)
+        depths = role_depths(series, team, pools[team], targeted_bans)
         report["teams"][team] = [
             {"role": d.role, "depth": d.depth, "risk": d.risk,
              "remaining": d.remaining, "exhaustion_game": d.exhaustion_game}

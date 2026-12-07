@@ -154,7 +154,8 @@ class SeriesState:
         raise DraftError(f"unknown team {team!r}")
 
     # ---- pool ladder -------------------------------------------------
-    def fearless_count_entering(self, game_number: int) -> int:
+    @staticmethod
+    def fearless_count_entering(game_number: int) -> int:
         """Fearless Bans in force before game `game_number` (FULL mode)."""
         return PICKS_PER_GAME * (game_number - 1)
 

@@ -274,8 +274,7 @@ def _collect_rows(series_records: list[dict], aliases: dict[str, str],
                             g4_row = row
                 fearless.update(p["champion"] for p in g["picks"])
             if g4_row is not None and s.get("series_winner"):
-                t1 = s["games"][3]["blue"] if len(s["games"]) >= 4 else None
-                # Series row reuses the Game 4 orientation (t1 = G4 Blue).
+                # Series row reuses the Game 4 orientation (Blue = G4 blue team).
                 g4_blue = [g for g in s["games"] if g["game"] == 4][0]["blue"]
                 won = (canonical(g4_blue, aliases)
                        == canonical(s["series_winner"], aliases)

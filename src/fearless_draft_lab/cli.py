@@ -13,7 +13,7 @@ import json
 import sys
 
 from .champions import ChampionCatalog
-from .engine import FearlessMode, SelectionMode, SeriesState
+from .engine import SeriesState
 from .planner import series_plan, team_pool_from_tendencies
 from .simulator import simulate_series
 from .tendencies import TendencyEngine

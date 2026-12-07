@@ -123,8 +123,8 @@ class DraftSession:
     def _ai_dimension_choice(self, dimension: str) -> tuple[str, str]:
         pricing = self.tendencies.first_pick_edge(self.series.game_number)
         if dimension == "priority":
-            return ("priority", "first" if pricing["edge_vs_coinflip_pp"] > 0 else "second")
-        return ("side", "blue")
+            return "priority", "first" if pricing["edge_vs_coinflip_pp"] > 0 else "second"
+        return "side", "blue"
 
     def _begin_selection(self) -> None:
         s = self.series
@@ -167,7 +167,8 @@ class DraftSession:
                 "text": f"The AI holds priority and took {took}. You choose the remaining dimension: {remaining}.",
             }
 
-    def _choice_tuple(self, choice: str) -> tuple[str, str]:
+    @staticmethod
+    def _choice_tuple(choice: str) -> tuple[str, str]:
         return {
             "first_pick": ("priority", "first"),
             "second_pick": ("priority", "second"),

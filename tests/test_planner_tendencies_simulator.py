@@ -106,10 +106,10 @@ class TestPlanner(DataTestCase):
     def test_role_depths_shrink_with_fearless(self):
         s = SeriesState(team_a="Cloud9 Kia", team_b="FlyQuest")
         pool = team_pool_from_tendencies(self.t, self.catalog, "Cloud9 Kia")
-        before = {d.role: d.depth for d in role_depths(s, self.catalog, "Cloud9 Kia", pool)}
+        before = {d.role: d.depth for d in role_depths(s, "Cloud9 Kia", pool)}
         # Simulate Fearless removing C9's top mid picks.
         s.fearless_banned |= {"Corki", "Azir", "Taliyah"}
-        after = {d.role: d.depth for d in role_depths(s, self.catalog, "Cloud9 Kia", pool)}
+        after = {d.role: d.depth for d in role_depths(s, "Cloud9 Kia", pool)}
         self.assertLess(after["mid"], before["mid"])
 
     def test_series_plan_structure(self):

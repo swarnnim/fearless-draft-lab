@@ -1,0 +1,20 @@
+Fearless Draft Lab — coverage report, 2026-12-07 (S5 session)
+Engine: coverage.py 7.18.0 (same engine as PyCharm's coverage runner;
+the IDE coverage panel is Pro-gated in the free tier — see AI-WORKFLOW-LOG S5).
+Suite: 101 tests, all passing. Baseline before S5: 87% total, web.py 58%.
+
+Name                                    Stmts   Miss  Cover   Missing
+---------------------------------------------------------------------
+src/fearless_draft_lab/__init__.py          7      0   100%
+src/fearless_draft_lab/backtest.py        299     69    77%   51, 53, 190, 223, 404, 456-468, 472-473, 479-536, 546-580, 584-590, 594
+src/fearless_draft_lab/champions.py        39      4    90%   22, 25, 51, 59
+src/fearless_draft_lab/engine.py          203     10    95%   99, 133, 154, 225, 233, 249, 271, 274, 305, 307
+src/fearless_draft_lab/interactive.py     238     10    96%   85, 108, 143, 181, 183, 220, 223, 249, 252, 362
+src/fearless_draft_lab/planner.py         148      4    97%   56, 67, 154, 200
+src/fearless_draft_lab/players.py          40      3    92%   44, 56, 63
+src/fearless_draft_lab/simulator.py       105     15    86%   39, 56-59, 83, 87-93, 156-157
+src/fearless_draft_lab/strength.py        124      2    98%   94, 203
+src/fearless_draft_lab/tendencies.py       97      9    91%   21, 48, 93, 115, 118, 180-182, 185, 188
+src/fearless_draft_lab/web.py             116     13    89%   264-265, 309-318, 322
+---------------------------------------------------------------------
+TOTAL                                    1416    139    90%

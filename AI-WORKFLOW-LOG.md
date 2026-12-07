@@ -116,6 +116,64 @@ what the AI got wrong and how it was caught.
   launch re-ran the suite green (88/88) before the configuration was
   saved.
 
+### S2 — PyCharm debugger session (2026-12-07)
+
+- Probe: `tools/s2_debug_probe.py` plays two scripted games (Alpha wins
+  G1, Beta wins G2), then inspects the Fearless lockout entering Game 3.
+- Breakpoints: `engine.py:223` (`resolve_selection`, FIRST_SELECTION
+  branch) and `engine.py:182` (`pick_block_reason`, Fearless-banned
+  return). Debugged in PyCharm 2025.3 (Python 3.12) under a virtual
+  display, driven by Muse.
+- Verified live at the breakpoints: Game 1 holder Alpha → blue=Alpha,
+  slot_a=Beta; Game 2 holder Beta → blue=Beta, slot_a=Alpha; watch
+  `self.fearless_count_entering(3)` = 20; in Game 3, watch
+  `self.fearless_blocked_for("Champ006", "Alpha")` = True (Champ006 was
+  a Game 1 pick) while Champ000 (a Game 1 standard ban) is correctly
+  not blocked — bans do not carry over, picks do.
+- Evidence: `docs/screenshots/s2-debugger-selection.png`,
+  `s2-debugger-watch.png`, `s2-debugger-lockout.png`,
+  `s2-debugger-console.png`. Probe exits 0 with all checkpoints
+  matching the hand-computed expectations in its docstring.
+
+### S3 — PyCharm inspections (2026-12-07)
+
+- Headless `inspect.sh` run (Project Default profile, committed) over
+  the whole project; every finding reviewed. Genuine fixes: unused
+  imports in `cli.py`, dead local in `backtest.py`, unused `catalog`
+  parameter dropped from `planner.role_depths`, two
+  may-be-static methods made `@staticmethod`, redundant parentheses
+  removed. `PyClassHasNoInit` ×6 reviewed as not applicable (all
+  dataclasses); spellcheck/Grazie volume recorded, not churned.
+- Full table: `docs/inspection-2026-12-07.md`. Suite green after fixes.
+
+### S4 — Junie session (staged, 2026-12-07)
+
+- Junie is not bundled in this free-tier PyCharm install and the
+  hackathon's JetBrains trial licence code had not arrived by
+  2026-12-07, so S4 is staged rather than faked: the exact prompt and
+  its acceptance check are committed at `docs/junie-s4-prompt.md`
+  (rules-vs-code audit of `engine.py` against `docs/RULES.md`, no code
+  changes, deviations must be reproduced by a test before acceptance).
+  It runs the day the licence code lands; the mandatory JetBrains gate
+  is already met by S1–S3 and S5.
+
+### S5 — Coverage session (2026-12-07)
+
+- Baseline (88 tests): 87% total, `web.py` 58% — the HTTP layer was
+  the gap. Added `tests/test_web.py` (13 tests: real HTTP round-trips
+  against an ephemeral-port server — dashboard, board, pricing/scout/
+  simulate/players APIs, the full create→selection→draft session flow,
+  error paths — plus render-helper units). Suite: **101 tests, all
+  passing** in both the IDE runner and the CLI.
+- Coverage after: **90% total, `web.py` 89%** (remaining web.py misses
+  are the `main()`/`__main__` entry lines). Report:
+  `docs/coverage-2026-12-07.txt`; IDE test-run evidence:
+  `docs/screenshots/s5-test-run.png`.
+- Honest limit: PyCharm's coverage panel is Pro-gated in the free tier
+  ("Run with Coverage" greyed out), so the numbers come from
+  coverage.py 7.18.0 — the same engine PyCharm's runner drives. The
+  IDE panel re-runs when the trial licence arrives (with S4).
+
 ## Principles followed
 
 1. **Verify against live sources**: rules from Riot rulebooks, numbers
@@ -130,8 +188,8 @@ what the AI got wrong and how it was caught.
 
 - PyCharm + JetBrains AI Assistant for final development and the
   mandatory JetBrains tool evidence (documented here as it happens;
-  S1 done 2026-12-06, debugger/inspection/Junie/coverage sessions to
-  follow).
+  S1–S3 and S5 done 2026-12-06/07, S4 staged pending the trial
+  licence code).
 - NotebookLM for the submission deck and demo-video script, with a
   strict-judge critique pass before submission.
 - Any further backtesting logged here whether or not it favours the
