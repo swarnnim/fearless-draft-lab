@@ -59,7 +59,7 @@ def render_dashboard(a: str, b: str, seed: int) -> str:
             f"<section class='game'><h3>Game {g['game']} — {html.escape(g['winner'])} wins</h3>"
             f"<p>Blue: {html.escape(g['blue'])} · First pick: {html.escape(g['first_pick'])} · "
             f"Unavailable at draft: {plan['total_unavailable_at_draft']} · "
-            f"Runs out first: {html.escape(str(plan['runs_out_first']))}</p>"
+            f"Runs out first: {html.escape(str(plan['runs_out_first'] or ('tie' if plan.get('runs_out_tie') else 'neither')))}</p>"
             f"<p class='depth'>{html.escape(depth)}</p>"
             f"<p><strong>{html.escape(a)}</strong> picks: {html.escape(', '.join(g['picks'][a]))}<br>"
             f"<strong>{html.escape(b)}</strong> picks: {html.escape(', '.join(g['picks'][b]))}</p>"
@@ -231,7 +231,12 @@ class Handler(BaseHTTPRequestHandler):
         self._send(json.dumps(payload, indent=2).encode(), "application/json", status)
 
     def _read_json(self) -> dict:
-        length = int(self.headers.get("Content-Length", 0))
+        try:
+            length = int(self.headers.get("Content-Length", 0))
+        except ValueError:
+            raise DraftError("invalid Content-Length header") from None
+        if not 0 <= length <= 65536:
+            raise DraftError(f"Content-Length {length} out of range (0..65536)")
         raw = self.rfile.read(length) if length else b"{}"
         return json.loads(raw.decode("utf-8") or "{}")
 
@@ -240,12 +245,18 @@ class Handler(BaseHTTPRequestHandler):
         try:
             body = self._read_json()
             if parsed.path == "/api/session/new":
+                seed = body.get("seed", 7)
+                if type(seed) is not int:
+                    raise DraftError("seed must be an integer")
+                priority_first = body.get("human_priority_first", True)
+                if type(priority_first) is not bool:
+                    raise DraftError("human_priority_first must be a boolean")
                 sid, session = SESSIONS.create(
                     body["team_a"], body["team_b"], body["human_team"],
-                    seed=int(body.get("seed", 7)),
+                    seed=seed,
                     fearless_mode=body.get("fearless_mode", "full"),
                     selection_mode=body.get("selection_mode", "first_selection"),
-                    human_priority_first=bool(body.get("human_priority_first", True)))
+                    human_priority_first=priority_first)
                 self._send_json({"session": sid, "state": session.state()})
             elif parsed.path == "/api/session/select":
                 session = SESSIONS.get(body["session"])
@@ -296,13 +307,17 @@ class Handler(BaseHTTPRequestHandler):
                 self._send_json(payload)
             elif parsed.path == "/board":
                 self._send(render_board().encode(), "text/html; charset=utf-8")
+            elif parsed.path.startswith("/api/"):
+                self._send_json({"error": f"unknown route {parsed.path}"}, 404)
             else:
                 a = q.get("a", ["Cloud9 Kia"])[0]
                 b = q.get("b", ["FlyQuest"])[0]
                 seed = int(q.get("seed", ["7"])[0])
                 self._send(render_dashboard(a, b, seed).encode(), "text/html; charset=utf-8")
+        except (DraftError, KeyError, ValueError) as exc:
+            self._send_json({"error": str(exc)}, 400)
         except Exception as exc:  # surface errors as JSON, never crash the server
-            self._send(json.dumps({"error": str(exc)}).encode(), "application/json")
+            self._send_json({"error": str(exc)}, 500)
 
 
 def main() -> int:

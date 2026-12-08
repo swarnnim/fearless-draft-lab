@@ -4,8 +4,7 @@
     "jungle",
     "mid",
     "adc",
-    "support",
-    "flex"
+    "support"
   ],
   "champions": [
     {
@@ -458,7 +457,7 @@
     },
     {
       "name": "Locke",
-      "role": "flex",
+      "role": "mid",
       "secondary_role": null,
       "picks": 7,
       "bans": 19
@@ -1046,8 +1045,8 @@
     },
     {
       "name": "Zaahen",
-      "role": "flex",
-      "secondary_role": null,
+      "role": "jungle",
+      "secondary_role": "top",
       "picks": 34,
       "bans": 13
     },

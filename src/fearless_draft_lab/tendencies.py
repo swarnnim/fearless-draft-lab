@@ -109,13 +109,13 @@ class TendencyEngine:
 
     # ---- team profiles ------------------------------------------------
     def top_picks(self, team: str, limit: int = 10) -> list[tuple[str, int]]:
-        return list(self.team(team)["picks"].items())[:limit]
+        return list(self.team(team)["picks"].items())[:max(0, limit)]
 
     def top_bans(self, team: str, limit: int = 10) -> list[tuple[str, int]]:
-        return list(self.team(team)["bans"].items())[:limit]
+        return list(self.team(team)["bans"].items())[:max(0, limit)]
 
     def bans_against(self, team: str, limit: int = 10) -> list[tuple[str, int]]:
-        return list(self.team(team)["bans_against"].items())[:limit]
+        return list(self.team(team)["bans_against"].items())[:max(0, limit)]
 
     def win_rate_by_game(self, team: str) -> list[dict]:
         t = self.team(team)
@@ -168,7 +168,7 @@ class TendencyEngine:
             scored.append({"champion": champ, "score": count + game_weight * g,
                            "overall_picks": count, "game_picks": g})
         scored.sort(key=lambda r: (-r["score"], r["champion"]))
-        return scored[:limit]
+        return scored[:max(0, limit)]
 
     def predict_bans(
         self,

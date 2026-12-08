@@ -18,7 +18,7 @@ import math
 import random
 
 from .champions import ROLES, ChampionCatalog
-from .engine import FearlessMode, SelectionMode, SeriesState
+from .engine import DraftError, FearlessMode, SelectionMode, SeriesState
 from .planner import series_plan, team_pool_from_tendencies, unavailable_for_team
 from .tendencies import TendencyEngine
 
@@ -38,7 +38,8 @@ class AutoDrafter:
         if game is None:
             return filled
         for champ in game.picks_of(team):
-            filled.add(self.catalog.get(champ).role)
+            if champ in self.catalog:
+                filled.add(self.catalog.get(champ).role)
         return filled
 
     def choose_ban(self, series: SeriesState, team: str) -> str | None:
@@ -51,10 +52,10 @@ class AutoDrafter:
         opponent = series.opponent(team)
         for row in self.tendencies.predict_picks(opponent, game.game_number,
                                                  unavailable, limit=20):
-            if series.is_bannable(row["champion"]):
+            if series.is_bannable(row["champion"], team):
                 return row["champion"]
         for champ, _ in self.tendencies.meta_bans(limit=30):
-            if champ not in unavailable and series.is_bannable(champ):
+            if champ not in unavailable and series.is_bannable(champ, team):
                 return champ
         return None
 
@@ -90,7 +91,8 @@ class AutoDrafter:
         for c in self.catalog.champions:
             if series.is_pickable(c.name, team):
                 return c.name
-        raise RuntimeError("no pickable champion remains")
+        raise DraftError(f"no pickable champion remains for {team} in "
+                         f"Game {game.game_number} (pool exhausted)")
 
 
 def game_win_probability(
@@ -131,6 +133,11 @@ def simulate_series(
     selection_mode: SelectionMode = SelectionMode.FIRST_SELECTION,
     best_of: int = 5,
 ) -> dict:
+    for team in (team_a, team_b):
+        try:
+            tendencies.team(team)
+        except KeyError:
+            raise DraftError(f"unknown team {team!r}") from None
     rng = random.Random(seed)
     drafter = AutoDrafter(tendencies, catalog)
     pools = {t: team_pool_from_tendencies(tendencies, catalog, t)

@@ -91,7 +91,11 @@ class GameState:
         return self.step >= len(DRAFT_SEQUENCE)
 
     def team_of_slot(self, slot: str) -> str:
-        return self.slot_a_team if slot == "A" else self.slot_b_team
+        if slot == "A":
+            return self.slot_a_team
+        if slot == "B":
+            return self.slot_b_team
+        raise DraftError(f"unknown draft slot {slot!r}")
 
     def current_action(self) -> tuple[str, str, str] | None:
         """(kind, slot, team) of the next action, or None when complete."""
@@ -107,8 +111,11 @@ class GameState:
         return self.bans["A"] + self.bans["B"]
 
     def picks_of(self, team: str) -> list[str]:
-        slot = "A" if team == self.slot_a_team else "B"
-        return list(self.picks[slot])
+        if team == self.slot_a_team:
+            return list(self.picks["A"])
+        if team == self.slot_b_team:
+            return list(self.picks["B"])
+        raise DraftError(f"unknown team {team!r} in this game")
 
 
 @dataclass
@@ -129,6 +136,10 @@ class SeriesState:
     series_winner: str | None = None
 
     def __post_init__(self) -> None:
+        if not self.team_a.strip() or not self.team_b.strip():
+            raise DraftError("team names must be non-empty")
+        if self.team_a == self.team_b:
+            raise DraftError("a series needs two different teams")
         if self.best_of not in (1, 3, 5):
             raise DraftError("best_of must be 1, 3 or 5")
         if not self.score:
@@ -191,9 +202,13 @@ class SeriesState:
     def is_pickable(self, champion: str, team: str) -> bool:
         return self.pick_block_reason(champion, team) is None
 
-    def is_bannable(self, champion: str) -> bool:
-        """A ban is meaningful only if the champion could still be picked
-        by at least one team in this game."""
+    def is_bannable(self, champion: str, team: str | None = None) -> bool:
+        """A ban is meaningful only if it can still deny a pick.
+
+        With `team` (the banning team): meaningful only if the OPPONENT
+        could still pick the champion — in SOFT mode, banning a champion
+        the opponent already lost to Fearless denies nothing. Without
+        `team`: meaningful if at least one team could still pick it."""
         if champion in self.disabled_champions:
             return False
         game = self.current_game
@@ -202,6 +217,8 @@ class SeriesState:
             return False
         if self.fearless_mode is FearlessMode.FULL:
             return champion not in self.fearless_banned
+        if team is not None:
+            return not self.fearless_blocked_for(champion, self.opponent(team))
         return not all(champion in s for s in self.fearless_banned_by_team.values())
 
     # ---- selection (side / priority) ---------------------------------
@@ -220,6 +237,12 @@ class SeriesState:
         holder = self.priority_holder
         opp = self.opponent(holder)
         kind, value = holder_choice
+        valid_values = {"side": ("blue", "red"), "priority": ("first", "second")}
+        if kind not in valid_values:
+            raise DraftError(f"unknown selection dimension {kind!r}")
+        if value not in valid_values[kind]:
+            raise DraftError(f"invalid {kind} choice {value!r}; "
+                             f"expected one of {valid_values[kind]}")
         if self.selection_mode is SelectionMode.CLASSIC:
             if kind != "side":
                 raise DraftError("CLASSIC mode: priority holder chooses a side")
@@ -229,6 +252,11 @@ class SeriesState:
         if opponent_choice is None:
             raise DraftError("FIRST_SELECTION: opponent must choose the remaining dimension")
         okind, ovalue = opponent_choice
+        if okind not in valid_values:
+            raise DraftError(f"unknown selection dimension {okind!r}")
+        if ovalue not in valid_values[okind]:
+            raise DraftError(f"invalid {okind} choice {ovalue!r}; "
+                             f"expected one of {valid_values[okind]}")
         if {kind, okind} != {"side", "priority"}:
             raise DraftError("holder and opponent must choose different dimensions")
         choices = {kind: (holder, value), okind: (opp, ovalue)}
@@ -245,8 +273,9 @@ class SeriesState:
     ) -> GameState:
         if self.series_over:
             raise DraftError("series is already decided")
-        if self.current_game is not None and not self.current_game.draft_complete:
-            raise DraftError("previous game draft is not complete")
+        if self.current_game is not None:
+            raise DraftError("previous game is not closed — call complete_game "
+                             "first so its picks join the Fearless bans")
         blue, slot_a = self.resolve_selection(holder_choice, opponent_choice)
         red = self.opponent(blue)
         slot_b = self.opponent(slot_a)
@@ -286,7 +315,7 @@ class SeriesState:
             if champion is None:
                 event = DraftEvent(step=step, kind="ban", team=team, champion=None,
                                    note="intentional no-ban")
-            elif self.is_bannable(champion):
+            elif self.is_bannable(champion, team):
                 game.bans[slot].append(champion)
                 event = DraftEvent(step=step, kind="ban", team=team, champion=champion)
             else:

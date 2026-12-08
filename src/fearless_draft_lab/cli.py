@@ -13,7 +13,7 @@ import json
 import sys
 
 from .champions import ChampionCatalog
-from .engine import SeriesState
+from .engine import DraftError, SeriesState
 from .planner import series_plan, team_pool_from_tendencies
 from .simulator import simulate_series
 from .tendencies import TendencyEngine
@@ -106,8 +106,9 @@ def cmd_demo(t: TendencyEngine, catalog: ChampionCatalog,
         plan = g["pool_plan_before"]
         print(f"--- Game {g['game']} | Blue: {g['blue']} | First pick: {g['first_pick']} "
               f"| Priority: {g['priority_holder']} ---")
+        runs_first = plan['runs_out_first'] or ('tie' if plan.get('runs_out_tie') else 'neither')
         print(f"Unavailable at draft: {plan['total_unavailable_at_draft']} champions "
-              f"(Fearless ladder). Runs out first (projection): {plan['runs_out_first']}")
+              f"(Fearless ladder). Runs out first (projection): {runs_first}")
         for team in (a, b):
             rows = plan["teams"][team]
             print(f"  {team} pool depth: " +
@@ -145,18 +146,22 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     t, catalog = _load()
-    if args.cmd == "backtest":
-        from .backtest import main as backtest_main
-        return backtest_main()
-    if args.cmd == "pricing":
-        return cmd_pricing(t)
-    if args.cmd == "scout":
-        return cmd_scout(t, args.team)
-    if args.cmd == "players":
-        return cmd_players(args.team)
-    if args.cmd == "plan":
-        return cmd_plan(t, catalog, args.a, args.b)
-    return cmd_demo(t, catalog, args.a, args.b, args.seed, args.json)
+    try:
+        if args.cmd == "backtest":
+            from .backtest import main as backtest_main
+            return backtest_main()
+        if args.cmd == "pricing":
+            return cmd_pricing(t)
+        if args.cmd == "scout":
+            return cmd_scout(t, args.team)
+        if args.cmd == "players":
+            return cmd_players(args.team)
+        if args.cmd == "plan":
+            return cmd_plan(t, catalog, args.a, args.b)
+        return cmd_demo(t, catalog, args.a, args.b, args.seed, args.json)
+    except (DraftError, KeyError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

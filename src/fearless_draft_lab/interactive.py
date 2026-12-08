@@ -60,7 +60,7 @@ class PoolAwareDrafter(AutoDrafter):
             )
             for role in roles_by_depth:
                 for champ in opp_pools.get(role, []):
-                    if series.is_bannable(champ):
+                    if series.is_bannable(champ, team):
                         return champ
         return super().choose_ban(series, team)
 
@@ -83,6 +83,11 @@ class DraftSession:
     ):
         if human_team not in (team_a, team_b):
             raise DraftError("human_team must be one of the two teams")
+        for team in (team_a, team_b):
+            try:
+                tendencies.team(team)
+            except KeyError:
+                raise DraftError(f"unknown team {team!r}") from None
         self.tendencies = tendencies
         self.catalog = catalog
         self.player_book = player_book
@@ -250,6 +255,9 @@ class DraftSession:
         kind, slot, team = action
         if team != self.human_team:
             return {"error": "not the human's turn", "state": self.state()}
+        if champion is not None and champion not in self.catalog:
+            return {"error": f"unknown champion {champion!r}",
+                    "state": self.state()}
         try:
             event = self.series.apply_action(champion)
         except IllegalPickError as exc:
@@ -369,7 +377,8 @@ class DraftSession:
             out.append({
                 "name": c.name, "role": c.role, "secondary_role": c.secondary_role,
                 "status": status, "block_reason": reason,
-                "bannable": s.is_bannable(c.name) if game is not None else False,
+                "bannable": (s.is_bannable(c.name, self.human_team)
+                             if game is not None else False),
             })
         return out
 

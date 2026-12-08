@@ -92,6 +92,19 @@ what the AI got wrong and how it was caught.
   anchors that lock in the null backtest result so it cannot silently
   drift back into the pitch.
 
+### 8 Dec 2026 — Audit follow-up (B8, B12)
+- The 8 Dec audit left two report-only items. Both closed with
+  dataset-derived evidence, not guesses: **B8** — Locke's 7 picks are
+  all by mid players (role: mid); Zaahen's picks split jungle 17 /
+  top 13, 5 by players without a modal lineup role (role: jungle,
+  secondary: top). No champion remains "flex"; `tools/build_data.py`
+  carries the same mapping so regeneration cannot revert it.
+- **B12** — exhaustion projections now report two score-aware
+  horizons: worst case (series goes the distance, the pool-protection
+  basis) and earliest clinch (fewest games that can still follow at
+  the current score). A 2-0 lead no longer reads as if Games 4-5 were
+  guaranteed. Suite 133 → 141, all passing.
+
 ## JetBrains sessions
 
 ### S1 — Project setup + test run (2026-12-06)

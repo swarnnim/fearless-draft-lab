@@ -51,12 +51,17 @@ ROLES: dict[str, tuple[str, str | None]] = {
     "Trundle": ("jungle", "top"), "Udyr": ("jungle", "top"), "Vi": ("jungle", None),
     "Viego": ("jungle", None), "Warwick": ("jungle", "top"), "Wukong": ("jungle", "top"),
     "Xin Zhao": ("jungle", None), "Zac": ("jungle", None),
+    # Zaahen: dataset picks split jungle 17 / top 13 (5 by players with
+    # no modal lineup role) — primary jungle, secondary top (8 Dec audit B8).
+    "Zaahen": ("jungle", "top"),
     # Mid
     "Ahri": ("mid", None), "Akali": ("mid", "top"), "Anivia": ("mid", None),
     "Annie": ("mid", "support"), "Aurelion Sol": ("mid", None), "Azir": ("mid", None),
     "Cassiopeia": ("mid", None), "Corki": ("mid", "adc"), "Galio": ("mid", "support"),
     "Hwei": ("mid", None), "Kassadin": ("mid", None), "LeBlanc": ("mid", None),
     "Lissandra": ("mid", None), "Malzahar": ("mid", None), "Mel": ("mid", "support"),
+    # Locke: all 7 dataset picks by mid players (8 Dec audit B8).
+    "Locke": ("mid", None),
     "Neeko": ("mid", "support"), "Orianna": ("mid", None), "Ryze": ("mid", "top"),
     "Swain": ("mid", "support"), "Sylas": ("mid", None), "Syndra": ("mid", None),
     "Talon": ("mid", "jungle"), "Twisted Fate": ("mid", None), "Veigar": ("mid", None),
@@ -211,7 +216,7 @@ def main() -> int:
     data_dir = project / "src" / "fearless_draft_lab" / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
     (data_dir / "champions.json").write_text(
-        json.dumps({"roles": ["top", "jungle", "mid", "adc", "support", "flex"],
+        json.dumps({"roles": ["top", "jungle", "mid", "adc", "support"],
                     "champions": champions}, indent=2), encoding="utf-8")
     (data_dir / "aggregates.json").write_text(
         json.dumps(aggregates, indent=2), encoding="utf-8")
